@@ -1,0 +1,960 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Street Burger Bar — Eat Bold. Live Loud.</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Y2K aesthetic stack -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;800;900&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@400;600;700;800&family=Chakra+Petch:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script>
+    /* ─── Tailwind config: extend with brand tokens ─── */
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            honeydew:  '#F2FFE9',
+            blush:     '#F2A4A5',
+            almond:    '#E5D4C5',
+            cerulean:  '#3078A4',
+            navy:      '#090087',
+          },
+          fontFamily: {
+            orbitron: ['Orbitron', 'sans-serif'],
+            syne:     ['Syne', 'sans-serif'],
+            grotesk:  ['Space Grotesk', 'sans-serif'],
+            chakra:   ['Chakra Petch', 'sans-serif'],
+          },
+          keyframes: {
+            float: {
+              '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+              '33%':       { transform: 'translateY(-14px) rotate(3deg)' },
+              '66%':       { transform: 'translateY(-6px) rotate(-2deg)' },
+            },
+            marquee: {
+              '0%':   { transform: 'translateX(0%)' },
+              '100%': { transform: 'translateX(-50%)' },
+            },
+            glitch: {
+              '0%, 100%': { textShadow: '2px 0 #F2A4A5, -2px 0 #3078A4' },
+              '25%':      { textShadow: '-3px 0 #F2A4A5, 3px 0 #3078A4' },
+              '50%':      { textShadow: '3px 2px #090087, -3px -2px #F2A4A5' },
+              '75%':      { textShadow: '-2px 0 #090087, 2px 0 #3078A4' },
+            },
+          },
+          animation: {
+            float:   'float 5s ease-in-out infinite',
+            float2:  'float 7s ease-in-out infinite',
+            float3:  'float 4s ease-in-out infinite',
+            marquee: 'marquee 22s linear infinite',
+            glitch:  'glitch 3s ease-in-out infinite',
+          },
+        },
+      },
+    }
+  </script>
+</head>
+
+<body class="bg-honeydew font-grotesk text-black overflow-x-hidden">
+
+  <!-- ════════════════════════════════════════════════
+       NAVIGATION
+  ════════════════════════════════════════════════ -->
+  <header class="fixed top-0 left-0 right-0 z-50 bg-navy border-b-4 border-blush">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+
+        <!-- Logo -->
+        <a href="#hero" class="flex items-center gap-2 group">
+          <span class="font-orbitron font-900 text-xl text-blush tracking-widest group-hover:text-honeydew transition-colors duration-300">SBB</span>
+          <span class="hidden sm:block font-chakra text-xs text-almond tracking-[0.2em] uppercase leading-none">Street<br/>Burger Bar</span>
+        </a>
+
+        <!-- Desktop nav -->
+        <ul class="hidden md:flex items-center gap-8">
+          <li><a href="#about"    class="font-chakra text-sm text-almond hover:text-blush transition-colors duration-300 uppercase tracking-widest">About</a></li>
+          <li><a href="#featured" class="font-chakra text-sm text-almond hover:text-blush transition-colors duration-300 uppercase tracking-widest">Burgers</a></li>
+          <li><a href="#menu"     class="font-chakra text-sm text-almond hover:text-blush transition-colors duration-300 uppercase tracking-widest">Menu</a></li>
+          <li><a href="#why"      class="font-chakra text-sm text-almond hover:text-blush transition-colors duration-300 uppercase tracking-widest">Why Us</a></li>
+          <li><a href="#reviews"  class="font-chakra text-sm text-almond hover:text-blush transition-colors duration-300 uppercase tracking-widest">Reviews</a></li>
+          <li><a href="#contact"  class="font-chakra text-sm text-almond hover:text-blush transition-colors duration-300 uppercase tracking-widest">Contact</a></li>
+          <li>
+            <a href="#menu" class="bg-blush text-navy font-orbitron font-bold text-xs px-5 py-2 rounded-full hover:bg-honeydew hover:text-navy transition-all duration-300 hover:scale-105 uppercase tracking-widest shadow-lg">Order Now</a>
+          </li>
+        </ul>
+
+        <!-- Hamburger button (mobile) -->
+        <button id="menu-toggle" class="md:hidden flex flex-col gap-1.5 p-2 group" aria-label="Toggle menu" aria-expanded="false">
+          <span id="bar1" class="block w-6 h-0.5 bg-blush transition-all duration-300 group-hover:bg-honeydew"></span>
+          <span id="bar2" class="block w-6 h-0.5 bg-blush transition-all duration-300 group-hover:bg-honeydew"></span>
+          <span id="bar3" class="block w-6 h-0.5 bg-blush transition-all duration-300 group-hover:bg-honeydew"></span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile menu drawer -->
+    <div id="mobile-menu" class="md:hidden overflow-hidden max-h-0 transition-all duration-500 ease-in-out bg-navy border-t-2 border-blush border-opacity-30">
+      <ul class="flex flex-col px-6 py-4 gap-4">
+        <li><a href="#about"    class="mobile-link block font-chakra text-sm text-almond hover:text-blush transition-colors duration-300 uppercase tracking-widest py-1">About</a></li>
+        <li><a href="#featured" class="mobile-link block font-chakra text-sm text-almond hover:text-blush transition-colors duration-300 uppercase tracking-widest py-1">Burgers</a></li>
+        <li><a href="#menu"     class="mobile-link block font-chakra text-sm text-almond hover:text-blush transition-colors duration-300 uppercase tracking-widest py-1">Menu</a></li>
+        <li><a href="#why"      class="mobile-link block font-chakra text-sm text-almond hover:text-blush transition-colors duration-300 uppercase tracking-widest py-1">Why Us</a></li>
+        <li><a href="#reviews"  class="mobile-link block font-chakra text-sm text-almond hover:text-blush transition-colors duration-300 uppercase tracking-widest py-1">Reviews</a></li>
+        <li><a href="#contact"  class="mobile-link block font-chakra text-sm text-almond hover:text-blush transition-colors duration-300 uppercase tracking-widest py-1">Contact</a></li>
+        <li class="pt-2">
+          <a href="#menu" class="mobile-link inline-block bg-blush text-navy font-orbitron font-bold text-xs px-6 py-2 rounded-full hover:bg-honeydew transition-all duration-300 uppercase tracking-widest">Order Now</a>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hamburger JS -->
+  <script>
+    const toggle = document.getElementById('menu-toggle');
+    const menu   = document.getElementById('mobile-menu');
+    const bar1   = document.getElementById('bar1');
+    const bar2   = document.getElementById('bar2');
+    const bar3   = document.getElementById('bar3');
+
+    toggle.addEventListener('click', () => {
+      const open = menu.style.maxHeight && menu.style.maxHeight !== '0px';
+      if (open) {
+        menu.style.maxHeight = '0px';
+        bar1.style.transform = '';
+        bar2.style.opacity   = '1';
+        bar3.style.transform = '';
+        toggle.setAttribute('aria-expanded', 'false');
+      } else {
+        menu.style.maxHeight = menu.scrollHeight + 'px';
+        bar1.style.transform = 'translateY(8px) rotate(45deg)';
+        bar2.style.opacity   = '0';
+        bar3.style.transform = 'translateY(-8px) rotate(-45deg)';
+        toggle.setAttribute('aria-expanded', 'true');
+      }
+    });
+
+    /* Close mobile menu when a link is tapped */
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => {
+        menu.style.maxHeight = '0px';
+        bar1.style.transform = '';
+        bar2.style.opacity   = '1';
+        bar3.style.transform = '';
+        toggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+  </script>
+
+  <!-- ════════════════════════════════════════════════
+       HERO SECTION
+  ════════════════════════════════════════════════ -->
+  <section id="hero" class="relative min-h-screen bg-navy flex items-center justify-center overflow-hidden pt-16">
+
+    <!-- Background grid lines — Y2K feel -->
+    <div class="absolute inset-0 opacity-10 pointer-events-none"
+         style="background-image: linear-gradient(#3078A4 1px, transparent 1px), linear-gradient(90deg, #3078A4 1px, transparent 1px); background-size: 60px 60px;">
+    </div>
+
+    <!-- Floating decorative blobs -->
+    <div class="absolute top-24 left-6 w-16 h-16 sm:w-24 sm:h-24 rounded-full bg-blush opacity-60 animate-float blur-sm pointer-events-none"></div>
+    <div class="absolute top-1/3 right-8 w-20 h-20 sm:w-32 sm:h-32 rounded-full bg-cerulean opacity-40 animate-float2 blur-md pointer-events-none"></div>
+    <div class="absolute bottom-32 left-1/4 w-12 h-12 sm:w-20 sm:h-20 rounded-full bg-honeydew opacity-30 animate-float3 pointer-events-none"></div>
+    <div class="absolute top-1/2 left-1/3 w-8 h-8 rounded-full border-4 border-blush opacity-50 animate-bounce pointer-events-none"></div>
+    <div class="absolute bottom-24 right-1/4 w-6 h-6 rounded-full bg-blush animate-pulse pointer-events-none"></div>
+
+    <!-- Sticker-style rotating badge -->
+    <div class="absolute top-28 right-4 sm:top-32 sm:right-16 w-20 h-20 sm:w-28 sm:h-28 rounded-full bg-blush flex items-center justify-center border-4 border-white opacity-90 hover:scale-110 transition-transform duration-300 cursor-default"
+         style="transform: rotate(-15deg);">
+      <div class="text-center">
+        <p class="font-orbitron font-black text-navy text-xs sm:text-sm leading-none">SINCE</p>
+        <p class="font-orbitron font-black text-navy text-lg sm:text-2xl leading-none">2004</p>
+      </div>
+    </div>
+
+    <!-- Hero content -->
+    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+
+      <!-- Left: text -->
+      <div class="text-center lg:text-left">
+        <!-- Eyebrow -->
+        <div class="inline-flex items-center gap-2 bg-cerulean bg-opacity-30 border border-cerulean rounded-full px-4 py-1.5 mb-6">
+          <span class="w-2 h-2 rounded-full bg-blush animate-pulse inline-block"></span>
+          <span class="font-chakra text-xs text-almond tracking-[0.25em] uppercase">Now open · Eastside Strip</span>
+        </div>
+
+        <!-- Main headline -->
+        <h1 class="font-orbitron font-black text-5xl sm:text-6xl lg:text-7xl xl:text-8xl leading-none mb-2 animate-glitch">
+          <span class="text-honeydew block">EAT</span>
+          <span class="text-blush block">BOLD.</span>
+          <span class="text-cerulean block">LIVE</span>
+          <span class="text-almond block">LOUD.</span>
+        </h1>
+
+        <p class="font-syne text-base sm:text-lg text-almond max-w-md mx-auto lg:mx-0 mt-6 mb-10 leading-relaxed">
+          Smash-stacked, sauce-drenched, street-level burgers built for maximum impact. No white tablecloths. No apologies.
+        </p>
+
+        <!-- CTAs -->
+        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+          <a href="#menu" class="group bg-blush text-navy font-orbitron font-bold text-sm px-8 py-4 rounded-full hover:bg-honeydew transition-all duration-300 hover:scale-105 hover:-translate-y-1 uppercase tracking-widest shadow-2xl inline-flex items-center gap-2">
+            <span>View Full Menu</span>
+            <span class="group-hover:translate-x-1 transition-transform duration-300">→</span>
+          </a>
+          <a href="#about" class="border-2 border-almond text-almond font-orbitron font-bold text-sm px-8 py-4 rounded-full hover:bg-almond hover:text-navy transition-all duration-300 hover:scale-105 hover:-translate-y-1 uppercase tracking-widest inline-flex items-center gap-2">
+            Our Story
+          </a>
+        </div>
+      </div>
+
+      <!-- Right: giant hero burger placeholder -->
+      <div class="relative flex items-center justify-center">
+        <!-- Glow circle behind -->
+        <div class="absolute w-72 h-72 sm:w-96 sm:h-96 rounded-full bg-blush opacity-20 blur-3xl animate-pulse pointer-events-none"></div>
+
+        <!-- Burger visual box -->
+        <div class="relative w-64 h-64 sm:w-80 sm:h-80 rounded-3xl bg-gradient-to-br from-almond via-blush to-cerulean flex flex-col items-center justify-center shadow-2xl border-4 border-white border-opacity-20 hover:scale-105 transition-transform duration-500 animate-float2">
+          <span class="text-8xl sm:text-9xl leading-none select-none" aria-label="Burger emoji">🍔</span>
+          <span class="font-orbitron font-black text-navy text-xs tracking-widest mt-2 opacity-70 uppercase">Signature Stack</span>
+        </div>
+
+        <!-- Floating micro-stickers -->
+        <div class="absolute -top-4 -left-4 bg-navy border-2 border-blush rounded-xl px-3 py-1.5 rotate-[-8deg] hover:rotate-0 transition-transform duration-300">
+          <span class="font-chakra text-xs text-blush font-bold tracking-wide">🔥 SMASH</span>
+        </div>
+        <div class="absolute -bottom-4 -right-2 bg-blush border-2 border-navy rounded-xl px-3 py-1.5 rotate-[6deg] hover:rotate-0 transition-transform duration-300">
+          <span class="font-chakra text-xs text-navy font-bold tracking-wide">⭐ #1 RATED</span>
+        </div>
+        <div class="absolute top-1/2 -right-8 bg-cerulean border-2 border-white border-opacity-30 rounded-xl px-3 py-1.5 rotate-[12deg] hover:rotate-0 transition-transform duration-300">
+          <span class="font-chakra text-xs text-white font-bold tracking-wide">FRESH DAILY</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-1 opacity-50">
+      <span class="font-chakra text-xs text-almond tracking-widest uppercase">Scroll</span>
+      <div class="w-0.5 h-10 bg-almond animate-pulse"></div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════
+       MARQUEE TICKER
+  ════════════════════════════════════════════════ -->
+  <div class="bg-blush border-y-4 border-navy overflow-hidden py-3" aria-hidden="true">
+    <div class="flex whitespace-nowrap animate-marquee">
+      <!-- Two identical halves for seamless loop -->
+      <span class="font-orbitron font-bold text-navy text-sm tracking-widest uppercase px-8">★ SMASH BURGERS ★ CRISPY FRIES ★ CRAFT SHAKES ★ DAILY SPECIALS ★ STREET VIBES ★ EST. 2004 ★ EASTSIDE STRIP ★ ORDER NOW ★ SMASH BURGERS ★ CRISPY FRIES ★ CRAFT SHAKES ★ DAILY SPECIALS ★ STREET VIBES ★ EST. 2004 ★ EASTSIDE STRIP ★ ORDER NOW &nbsp;&nbsp;</span>
+      <span class="font-orbitron font-bold text-navy text-sm tracking-widest uppercase px-8" aria-hidden="true">★ SMASH BURGERS ★ CRISPY FRIES ★ CRAFT SHAKES ★ DAILY SPECIALS ★ STREET VIBES ★ EST. 2004 ★ EASTSIDE STRIP ★ ORDER NOW ★ SMASH BURGERS ★ CRISPY FRIES ★ CRAFT SHAKES ★ DAILY SPECIALS ★ STREET VIBES ★ EST. 2004 ★ EASTSIDE STRIP ★ ORDER NOW &nbsp;&nbsp;</span>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════
+       ABOUT SECTION
+  ════════════════════════════════════════════════ -->
+  <section id="about" class="relative bg-almond overflow-hidden py-24 px-4 sm:px-6 lg:px-8">
+
+    <!-- Decorative large number -->
+    <div class="absolute -top-8 -right-8 font-orbitron font-black text-[200px] text-navy text-opacity-5 leading-none select-none pointer-events-none opacity-10">SBB</div>
+
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+      <!-- Left: story -->
+      <div>
+        <p class="font-chakra text-xs text-cerulean tracking-[0.3em] uppercase mb-4">/// Our Story</p>
+        <h2 class="font-orbitron font-black text-4xl sm:text-5xl lg:text-6xl text-navy leading-tight mb-8">
+          Born on the<br/><span class="text-blush">street.</span><br/>Built for<br/><span class="text-cerulean">you.</span>
+        </h2>
+        <div class="space-y-4 font-syne text-base text-navy leading-relaxed max-w-lg">
+          <p>It started with a folding table, two spatulas, and an obsession with the perfect smash. Back in 2004, our founder Mia Torres set up shop on Eastside Strip with nothing but a beat-up griddle and a recipe her grandmother swore by.</p>
+          <p>Two decades later, Street Burger Bar is still the same deal: no shortcuts, no frozen patties, no corporate nonsense. Every burger is hand-pressed to order on a screaming-hot cast iron, stacked with house-made sauces and whatever local produce hits peak that week.</p>
+          <p>The building changed. The obsession didn't.</p>
+        </div>
+        <div class="mt-10 flex flex-wrap gap-8">
+          <div>
+            <p class="font-orbitron font-black text-4xl text-navy">20<span class="text-blush">+</span></p>
+            <p class="font-chakra text-xs text-cerulean tracking-widest uppercase mt-1">Years grinding</p>
+          </div>
+          <div>
+            <p class="font-orbitron font-black text-4xl text-navy">18<span class="text-blush">k</span></p>
+            <p class="font-chakra text-xs text-cerulean tracking-widest uppercase mt-1">Burgers a month</p>
+          </div>
+          <div>
+            <p class="font-orbitron font-black text-4xl text-navy">4.9<span class="text-blush">★</span></p>
+            <p class="font-chakra text-xs text-cerulean tracking-widest uppercase mt-1">Avg rating</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: visual block stack -->
+      <div class="relative grid grid-cols-2 gap-4">
+        <div class="col-span-2 rounded-3xl bg-navy flex items-center justify-center h-48 sm:h-56 text-7xl shadow-2xl hover:-translate-y-2 transition-transform duration-300">
+          <span aria-label="Cooking">🫕</span>
+        </div>
+        <div class="rounded-3xl bg-cerulean flex items-center justify-center h-36 sm:h-44 text-5xl shadow-xl hover:-translate-y-2 transition-transform duration-300">
+          <span aria-label="Fries">🍟</span>
+        </div>
+        <div class="rounded-3xl bg-blush flex items-center justify-center h-36 sm:h-44 text-5xl shadow-xl hover:-translate-y-2 transition-transform duration-300">
+          <span aria-label="Milkshake">🥤</span>
+        </div>
+
+        <!-- Sticker badge -->
+        <div class="absolute -bottom-5 left-1/2 -translate-x-1/2 bg-honeydew border-4 border-navy rounded-full px-6 py-2 shadow-xl rotate-[-3deg] hover:rotate-0 transition-transform duration-300 whitespace-nowrap">
+          <span class="font-orbitron font-black text-navy text-xs tracking-widest uppercase">100% Fresh. Always.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════
+       FEATURED BURGERS
+  ════════════════════════════════════════════════ -->
+  <section id="featured" class="relative bg-navy py-24 px-4 sm:px-6 lg:px-8 overflow-hidden">
+
+    <!-- Background accent circles -->
+    <div class="absolute top-0 right-0 w-96 h-96 rounded-full bg-cerulean opacity-10 blur-3xl pointer-events-none"></div>
+    <div class="absolute bottom-0 left-0 w-72 h-72 rounded-full bg-blush opacity-10 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <p class="font-chakra text-xs text-blush tracking-[0.3em] uppercase mb-3">/// Hall of Fame</p>
+        <h2 class="font-orbitron font-black text-4xl sm:text-5xl lg:text-6xl text-honeydew leading-tight">
+          Signature <span class="text-blush">Stacks</span>
+        </h2>
+        <p class="font-syne text-almond mt-4 max-w-xl mx-auto text-base">The ones people come back for. Weekly. Sometimes daily.</p>
+      </div>
+
+      <!-- Burger cards grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- Card template repeated -->
+        <!-- Card 1 -->
+        <article class="group relative bg-almond rounded-3xl overflow-hidden border-4 border-transparent hover:border-blush transition-all duration-300 hover:-translate-y-3 hover:shadow-2xl shadow-lg">
+          <!-- Image area -->
+          <div class="bg-gradient-to-br from-blush to-navy h-52 flex items-center justify-center relative overflow-hidden">
+            <span class="text-8xl group-hover:scale-110 transition-transform duration-500 select-none" aria-label="Burger">🍔</span>
+            <!-- Bestseller badge -->
+            <div class="absolute top-4 left-4 bg-navy border-2 border-blush rounded-full px-3 py-1">
+              <span class="font-orbitron font-bold text-blush text-xs tracking-wider">#BESTSELLER</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-orbitron font-black text-navy text-xl mb-2">The Striker</h3>
+            <p class="font-syne text-sm text-navy text-opacity-70 leading-relaxed mb-4">Double smash, American cheese waterfall, SBB secret sauce, pickled jalapeños, crispy shallots on a brioche bun.</p>
+            <div class="flex items-center justify-between">
+              <span class="font-orbitron font-black text-cerulean text-2xl">$14.90</span>
+              <button class="bg-navy text-blush font-chakra font-bold text-xs px-4 py-2 rounded-full hover:bg-blush hover:text-navy transition-all duration-300 hover:scale-105 uppercase tracking-widest">Add +</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2 -->
+        <article class="group relative bg-navy rounded-3xl overflow-hidden border-4 border-transparent hover:border-cerulean transition-all duration-300 hover:-translate-y-3 hover:shadow-2xl shadow-lg">
+          <div class="bg-gradient-to-br from-cerulean to-navy h-52 flex items-center justify-center relative overflow-hidden">
+            <span class="text-8xl group-hover:scale-110 transition-transform duration-500 select-none" aria-label="Burger">🫶</span>
+            <div class="absolute top-4 left-4 bg-blush border-2 border-navy rounded-full px-3 py-1">
+              <span class="font-orbitron font-bold text-navy text-xs tracking-wider">SPICY 🔥🔥</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-orbitron font-black text-honeydew text-xl mb-2">Ghost Protocol</h3>
+            <p class="font-syne text-sm text-almond text-opacity-80 leading-relaxed mb-4">Ghost pepper aioli, habanero jack, candied bacon, smashed avocado, pickled red onion. A certified hazard.</p>
+            <div class="flex items-center justify-between">
+              <span class="font-orbitron font-black text-blush text-2xl">$16.50</span>
+              <button class="bg-blush text-navy font-chakra font-bold text-xs px-4 py-2 rounded-full hover:bg-honeydew transition-all duration-300 hover:scale-105 uppercase tracking-widest">Add +</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3 -->
+        <article class="group relative bg-cerulean rounded-3xl overflow-hidden border-4 border-transparent hover:border-honeydew transition-all duration-300 hover:-translate-y-3 hover:shadow-2xl shadow-lg">
+          <div class="bg-gradient-to-br from-honeydew to-cerulean h-52 flex items-center justify-center relative overflow-hidden">
+            <span class="text-8xl group-hover:scale-110 transition-transform duration-500 select-none" aria-label="Veggie burger">🥗</span>
+            <div class="absolute top-4 left-4 bg-honeydew border-2 border-cerulean rounded-full px-3 py-1">
+              <span class="font-orbitron font-bold text-cerulean text-xs tracking-wider">PLANT-BASED</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-orbitron font-black text-honeydew text-xl mb-2">Green Machine</h3>
+            <p class="font-syne text-sm text-honeydew text-opacity-80 leading-relaxed mb-4">House-pressed chickpea patty, smoked cashew cream, pickled cucumber ribbons, crispy kale, tahini drizzle.</p>
+            <div class="flex items-center justify-between">
+              <span class="font-orbitron font-black text-navy text-2xl">$13.40</span>
+              <button class="bg-navy text-honeydew font-chakra font-bold text-xs px-4 py-2 rounded-full hover:bg-honeydew hover:text-navy transition-all duration-300 hover:scale-105 uppercase tracking-widest">Add +</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4 -->
+        <article class="group relative bg-blush rounded-3xl overflow-hidden border-4 border-transparent hover:border-navy transition-all duration-300 hover:-translate-y-3 hover:shadow-2xl shadow-lg">
+          <div class="bg-gradient-to-br from-navy to-blush h-52 flex items-center justify-center relative overflow-hidden">
+            <span class="text-8xl group-hover:scale-110 transition-transform duration-500 select-none" aria-label="Chicken">🍗</span>
+            <div class="absolute top-4 left-4 bg-honeydew border-2 border-blush rounded-full px-3 py-1">
+              <span class="font-orbitron font-bold text-blush text-xs tracking-wider">FAN FAV</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-orbitron font-black text-navy text-xl mb-2">Crunch Code</h3>
+            <p class="font-syne text-sm text-navy text-opacity-80 leading-relaxed mb-4">Double-battered fried chicken, coleslaw crunch, hot honey glaze, dill pickles, comeback sauce. Loud crunch guaranteed.</p>
+            <div class="flex items-center justify-between">
+              <span class="font-orbitron font-black text-cerulean text-2xl">$15.20</span>
+              <button class="bg-navy text-blush font-chakra font-bold text-xs px-4 py-2 rounded-full hover:bg-blush hover:text-navy transition-all duration-300 hover:scale-105 uppercase tracking-widest">Add +</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 5 -->
+        <article class="group relative bg-honeydew rounded-3xl overflow-hidden border-4 border-transparent hover:border-blush transition-all duration-300 hover:-translate-y-3 hover:shadow-2xl shadow-lg">
+          <div class="bg-gradient-to-br from-almond to-blush h-52 flex items-center justify-center relative overflow-hidden">
+            <span class="text-8xl group-hover:scale-110 transition-transform duration-500 select-none" aria-label="Steak">🥩</span>
+            <div class="absolute top-4 left-4 bg-navy border-2 border-almond rounded-full px-3 py-1">
+              <span class="font-orbitron font-bold text-almond text-xs tracking-wider">LIMITED</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-orbitron font-black text-navy text-xl mb-2">Wagyu One</h3>
+            <p class="font-syne text-sm text-navy text-opacity-70 leading-relaxed mb-4">Premium wagyu smash, aged cheddar, truffle mayo, caramelised onion, micro herbs on a toasted sesame bun.</p>
+            <div class="flex items-center justify-between">
+              <span class="font-orbitron font-black text-cerulean text-2xl">$22.00</span>
+              <button class="bg-navy text-honeydew font-chakra font-bold text-xs px-4 py-2 rounded-full hover:bg-cerulean transition-all duration-300 hover:scale-105 uppercase tracking-widest">Add +</button>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 6 -->
+        <article class="group relative bg-navy rounded-3xl overflow-hidden border-4 border-blush hover:border-honeydew transition-all duration-300 hover:-translate-y-3 hover:shadow-2xl shadow-lg sm:col-span-2 lg:col-span-1">
+          <div class="bg-gradient-to-br from-blush via-almond to-navy h-52 flex items-center justify-center relative overflow-hidden">
+            <span class="text-8xl group-hover:scale-110 transition-transform duration-500 select-none" aria-label="Double burger">🍔</span>
+            <div class="absolute top-4 right-4 bg-blush border-2 border-navy rounded-full px-3 py-1 animate-pulse">
+              <span class="font-orbitron font-bold text-navy text-xs tracking-wider">NEW DROP</span>
+            </div>
+          </div>
+          <div class="p-6">
+            <h3 class="font-orbitron font-black text-honeydew text-xl mb-2">The Overload</h3>
+            <p class="font-syne text-sm text-almond text-opacity-80 leading-relaxed mb-4">Triple smash, four cheeses, fried egg, maple-glazed bacon, pickled everything. Structural integrity: none.</p>
+            <div class="flex items-center justify-between">
+              <span class="font-orbitron font-black text-blush text-2xl">$19.80</span>
+              <button class="bg-blush text-navy font-chakra font-bold text-xs px-4 py-2 rounded-full hover:bg-honeydew transition-all duration-300 hover:scale-105 uppercase tracking-widest">Add +</button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════
+       FULL MENU
+  ════════════════════════════════════════════════ -->
+  <section id="menu" class="bg-honeydew py-24 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+      <div class="text-center mb-16">
+        <p class="font-chakra text-xs text-cerulean tracking-[0.3em] uppercase mb-3">/// Full Lineup</p>
+        <h2 class="font-orbitron font-black text-4xl sm:text-5xl lg:text-6xl text-navy leading-tight">The <span class="text-blush">Menu</span></h2>
+        <p class="font-syne text-navy mt-4 max-w-lg mx-auto text-base opacity-70">Everything on one page. No QR code scan required.</p>
+      </div>
+
+      <!-- Tab buttons -->
+      <div class="flex flex-wrap gap-3 justify-center mb-12" role="tablist">
+        <button onclick="showTab('burgers')" id="tab-burgers" class="menu-tab active-tab font-orbitron font-bold text-xs px-6 py-3 rounded-full border-2 border-navy uppercase tracking-widest transition-all duration-300 hover:scale-105" role="tab" aria-selected="true">🍔 Burgers</button>
+        <button onclick="showTab('sides')"   id="tab-sides"   class="menu-tab font-orbitron font-bold text-xs px-6 py-3 rounded-full border-2 border-navy uppercase tracking-widest transition-all duration-300 hover:scale-105" role="tab" aria-selected="false">🍟 Sides</button>
+        <button onclick="showTab('drinks')"  id="tab-drinks"  class="menu-tab font-orbitron font-bold text-xs px-6 py-3 rounded-full border-2 border-navy uppercase tracking-widest transition-all duration-300 hover:scale-105" role="tab" aria-selected="false">🥤 Drinks</button>
+        <button onclick="showTab('specials')" id="tab-specials" class="menu-tab font-orbitron font-bold text-xs px-6 py-3 rounded-full border-2 border-navy uppercase tracking-widest transition-all duration-300 hover:scale-105" role="tab" aria-selected="false">⚡ Specials</button>
+      </div>
+
+      <!-- Menu panels -->
+      <!-- Burgers -->
+      <div id="panel-burgers" class="menu-panel grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-almond rounded-2xl p-5 border-2 border-transparent hover:border-blush hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+          <span class="text-3xl leading-none" aria-hidden="true">🍔</span>
+          <div class="flex-1"><p class="font-syne font-bold text-navy text-sm">The Striker</p><p class="font-syne text-xs text-navy opacity-60 mt-1">Double smash, secret sauce, jalapeños</p></div>
+          <span class="font-orbitron font-black text-cerulean text-sm whitespace-nowrap">$14.90</span>
+        </div>
+        <div class="bg-almond rounded-2xl p-5 border-2 border-transparent hover:border-blush hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+          <span class="text-3xl leading-none" aria-hidden="true">🔥</span>
+          <div class="flex-1"><p class="font-syne font-bold text-navy text-sm">Ghost Protocol</p><p class="font-syne text-xs text-navy opacity-60 mt-1">Ghost pepper, habanero jack, candied bacon</p></div>
+          <span class="font-orbitron font-black text-cerulean text-sm whitespace-nowrap">$16.50</span>
+        </div>
+        <div class="bg-almond rounded-2xl p-5 border-2 border-transparent hover:border-blush hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+          <span class="text-3xl leading-none" aria-hidden="true">🥗</span>
+          <div class="flex-1"><p class="font-syne font-bold text-navy text-sm">Green Machine</p><p class="font-syne text-xs text-navy opacity-60 mt-1">Chickpea patty, tahini, pickled cucumber</p></div>
+          <span class="font-orbitron font-black text-cerulean text-sm whitespace-nowrap">$13.40</span>
+        </div>
+        <div class="bg-almond rounded-2xl p-5 border-2 border-transparent hover:border-blush hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+          <span class="text-3xl leading-none" aria-hidden="true">🍗</span>
+          <div class="flex-1"><p class="font-syne font-bold text-navy text-sm">Crunch Code</p><p class="font-syne text-xs text-navy opacity-60 mt-1">Double-battered chicken, hot honey, slaw</p></div>
+          <span class="font-orbitron font-black text-cerulean text-sm whitespace-nowrap">$15.20</span>
+        </div>
+        <div class="bg-almond rounded-2xl p-5 border-2 border-transparent hover:border-blush hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+          <span class="text-3xl leading-none" aria-hidden="true">🥩</span>
+          <div class="flex-1"><p class="font-syne font-bold text-navy text-sm">Wagyu One</p><p class="font-syne text-xs text-navy opacity-60 mt-1">Wagyu smash, truffle mayo, aged cheddar</p></div>
+          <span class="font-orbitron font-black text-cerulean text-sm whitespace-nowrap">$22.00</span>
+        </div>
+        <div class="bg-almond rounded-2xl p-5 border-2 border-transparent hover:border-blush hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+          <span class="text-3xl leading-none" aria-hidden="true">💥</span>
+          <div class="flex-1"><p class="font-syne font-bold text-navy text-sm">The Overload</p><p class="font-syne text-xs text-navy opacity-60 mt-1">Triple smash, four cheeses, fried egg</p></div>
+          <span class="font-orbitron font-black text-cerulean text-sm whitespace-nowrap">$19.80</span>
+        </div>
+        <div class="bg-almond rounded-2xl p-5 border-2 border-transparent hover:border-blush hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+          <span class="text-3xl leading-none" aria-hidden="true">🧅</span>
+          <div class="flex-1"><p class="font-syne font-bold text-navy text-sm">Classic 904</p><p class="font-syne text-xs text-navy opacity-60 mt-1">Single smash, yellow mustard, dill pickles</p></div>
+          <span class="font-orbitron font-black text-cerulean text-sm whitespace-nowrap">$10.50</span>
+        </div>
+        <div class="bg-almond rounded-2xl p-5 border-2 border-transparent hover:border-blush hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+          <span class="text-3xl leading-none" aria-hidden="true">🫧</span>
+          <div class="flex-1"><p class="font-syne font-bold text-navy text-sm">BBQ Blitz</p><p class="font-syne text-xs text-navy opacity-60 mt-1">Pulled beef, smoked BBQ, crispy onion strings</p></div>
+          <span class="font-orbitron font-black text-cerulean text-sm whitespace-nowrap">$17.00</span>
+        </div>
+        <div class="bg-almond rounded-2xl p-5 border-2 border-transparent hover:border-blush hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+          <span class="text-3xl leading-none" aria-hidden="true">🌶️</span>
+          <div class="flex-1"><p class="font-syne font-bold text-navy text-sm">Mia's Original</p><p class="font-syne text-xs text-navy opacity-60 mt-1">Founder's recipe, house pickle, SBB mayo</p></div>
+          <span class="font-orbitron font-black text-cerulean text-sm whitespace-nowrap">$12.00</span>
+        </div>
+      </div>
+
+      <!-- Sides -->
+      <div id="panel-sides" class="menu-panel hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-almond rounded-2xl p-5 border-2 border-transparent hover:border-cerulean hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+          <span class="text-3xl" aria-hidden="true">🍟</span>
+          <div class="flex-1"><p class="font-syne font-bold text-navy text-sm">Street Fries</p><p class="font-syne text-xs text-navy opacity-60 mt-1">Double-fried, seasoned salt, SBB dip</p></div>
+          <span class="font-orbitron font-black text-cerulean text-sm">$5.50</span>
+        </div>
+        <div class="bg-almond rounded-2xl p-5 border-2 border-transparent hover:border-cerulean hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+          <span class="text-3xl" aria-hidden="true">🧅</span>
+          <div class="flex-1"><p class="font-syne font-bold text-navy text-sm">Onion Rings</p><p class="font-syne text-xs text-navy opacity-60 mt-1">Beer-battered, smoked paprika mayo</p></div>
+          <span class="font-orbitron font-black text-cerulean text-sm">$6.00</span>
+        </div>
+        <div class="bg-almond rounded-2xl p-5 border-2 border-transparent hover:border-cerulean hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+          <span class="text-3xl" aria-hidden="true">🥗</span>
+          <div class="flex-1"><p class="font-syne font-bold text-navy text-sm">Street Slaw</p><p class="font-syne text-xs text-navy opacity-60 mt-1">Purple cabbage, apple cider, sesame</p></div>
+          <span class="font-orbitron font-black text-cerulean text-sm">$4.50</span>
+        </div>
+        <div class="bg-almond rounded-2xl p-5 border-2 border-transparent hover:border-cerulean hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+          <span class="text-3xl" aria-hidden="true">🌽</span>
+          <div class="flex-1"><p class="font-syne font-bold text-navy text-sm">Elote Corn</p><p class="font-syne text-xs text-navy opacity-60 mt-1">Charred, cotija, chilli lime butter</p></div>
+          <span class="font-orbitron font-black text-cerulean text-sm">$5.00</span>
+        </div>
+        <div class="bg-almond rounded-2xl p-5 border-2 border-transparent hover:border-cerulean hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+          <span class="text-3xl" aria-hidden="true">🥔</span>
+          <div class="flex-1"><p class="font-syne font-bold text-navy text-sm">Loaded Tots</p><p class="font-syne text-xs text-navy opacity-60 mt-1">Cheese sauce, pickled jalapeños, chives</p></div>
+          <span class="font-orbitron font-black text-cerulean text-sm">$7.50</span>
+        </div>
+        <div class="bg-almond rounded-2xl p-5 border-2 border-transparent hover:border-cerulean hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+          <span class="text-3xl" aria-hidden="true">🫙</span>
+          <div class="flex-1"><p class="font-syne font-bold text-navy text-sm">Dip Trio</p><p class="font-syne text-xs text-navy opacity-60 mt-1">SBB sauce, blue cheese, chipotle</p></div>
+          <span class="font-orbitron font-black text-cerulean text-sm">$3.50</span>
+        </div>
+      </div>
+
+      <!-- Drinks -->
+      <div id="panel-drinks" class="menu-panel hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-almond rounded-2xl p-5 border-2 border-transparent hover:border-navy hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+          <span class="text-3xl" aria-hidden="true">🥤</span>
+          <div class="flex-1"><p class="font-syne font-bold text-navy text-sm">Classic Shake</p><p class="font-syne text-xs text-navy opacity-60 mt-1">Vanilla, chocolate, or strawberry</p></div>
+          <span class="font-orbitron font-black text-cerulean text-sm">$7.00</span>
+        </div>
+        <div class="bg-almond rounded-2xl p-5 border-2 border-transparent hover:border-navy hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+          <span class="text-3xl" aria-hidden="true">🫧</span>
+          <div class="flex-1"><p class="font-syne font-bold text-navy text-sm">SBB Float</p><p class="font-syne text-xs text-navy opacity-60 mt-1">Craft soda + two scoops vanilla</p></div>
+          <span class="font-orbitron font-black text-cerulean text-sm">$8.50</span>
+        </div>
+        <div class="bg-almond rounded-2xl p-5 border-2 border-transparent hover:border-navy hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+          <span class="text-3xl" aria-hidden="true">🍺</span>
+          <div class="flex-1"><p class="font-syne font-bold text-navy text-sm">Local Draft</p><p class="font-syne text-xs text-navy opacity-60 mt-1">Rotating local lager or pale ale</p></div>
+          <span class="font-orbitron font-black text-cerulean text-sm">$6.50</span>
+        </div>
+        <div class="bg-almond rounded-2xl p-5 border-2 border-transparent hover:border-navy hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+          <span class="text-3xl" aria-hidden="true">🍋</span>
+          <div class="flex-1"><p class="font-syne font-bold text-navy text-sm">Smash Lemonade</p><p class="font-syne text-xs text-navy opacity-60 mt-1">Fresh squeeze, mint, salted rim</p></div>
+          <span class="font-orbitron font-black text-cerulean text-sm">$5.00</span>
+        </div>
+        <div class="bg-almond rounded-2xl p-5 border-2 border-transparent hover:border-navy hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+          <span class="text-3xl" aria-hidden="true">☕</span>
+          <div class="flex-1"><p class="font-syne font-bold text-navy text-sm">Cold Brew</p><p class="font-syne text-xs text-navy opacity-60 mt-1">18-hour steep, oat milk option</p></div>
+          <span class="font-orbitron font-black text-cerulean text-sm">$4.50</span>
+        </div>
+        <div class="bg-almond rounded-2xl p-5 border-2 border-transparent hover:border-navy hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+          <span class="text-3xl" aria-hidden="true">🧃</span>
+          <div class="flex-1"><p class="font-syne font-bold text-navy text-sm">Seasonal Press</p><p class="font-syne text-xs text-navy opacity-60 mt-1">Cold-pressed fruit, changes weekly</p></div>
+          <span class="font-orbitron font-black text-cerulean text-sm">$6.00</span>
+        </div>
+      </div>
+
+      <!-- Specials -->
+      <div id="panel-specials" class="menu-panel hidden grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="bg-navy rounded-2xl p-5 border-2 border-blush hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+          <span class="text-3xl" aria-hidden="true">⚡</span>
+          <div class="flex-1"><p class="font-syne font-bold text-honeydew text-sm">Monday Meltdown</p><p class="font-syne text-xs text-almond opacity-70 mt-1">Any single burger + fries + drink — $18</p></div>
+          <span class="font-orbitron font-black text-blush text-sm">$18.00</span>
+        </div>
+        <div class="bg-navy rounded-2xl p-5 border-2 border-blush hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+          <span class="text-3xl" aria-hidden="true">🎉</span>
+          <div class="flex-1"><p class="font-syne font-bold text-honeydew text-sm">The Duo</p><p class="font-syne text-xs text-almond opacity-70 mt-1">Two Classics + two fries + two drinks</p></div>
+          <span class="font-orbitron font-black text-blush text-sm">$29.00</span>
+        </div>
+        <div class="bg-navy rounded-2xl p-5 border-2 border-blush hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+          <span class="text-3xl" aria-hidden="true">🌙</span>
+          <div class="flex-1"><p class="font-syne font-bold text-honeydew text-sm">Late Night Deal</p><p class="font-syne text-xs text-almond opacity-70 mt-1">After 9 PM: any burger 20% off</p></div>
+          <span class="font-orbitron font-black text-blush text-sm">−20%</span>
+        </div>
+        <div class="bg-navy rounded-2xl p-5 border-2 border-blush hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+          <span class="text-3xl" aria-hidden="true">🎂</span>
+          <div class="flex-1"><p class="font-syne font-bold text-honeydew text-sm">Birthday Smash</p><p class="font-syne text-xs text-almond opacity-70 mt-1">Free burger on your birthday with ID</p></div>
+          <span class="font-orbitron font-black text-blush text-sm">FREE</span>
+        </div>
+        <div class="bg-navy rounded-2xl p-5 border-2 border-blush hover:-translate-y-1 transition-all duration-300 flex items-start gap-4">
+          <span class="text-3xl" aria-hidden="true">👥</span>
+          <div class="flex-1"><p class="font-syne font-bold text-honeydew text-sm">The Group Stack</p><p class="font-syne text-xs text-almond opacity-70 mt-1">6 burgers + 3 sides + 6 drinks — party pack</p></div>
+          <span class="font-orbitron font-black text-blush text-sm">$99.00</span>
+        </div>
+        <div class="bg-navy rounded-2xl p-5 border-2 border-blush hover:-translate-y-1 transition-all duration-300 flex items-start gap-4 animate-pulse">
+          <span class="text-3xl" aria-hidden="true">🆕</span>
+          <div class="flex-1"><p class="font-syne font-bold text-honeydew text-sm">Weekly Mystery</p><p class="font-syne text-xs text-almond opacity-70 mt-1">Chef's secret creation — different every week</p></div>
+          <span class="font-orbitron font-black text-blush text-sm">?????</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Tab JS -->
+  <script>
+    function showTab(name) {
+      document.querySelectorAll('.menu-panel').forEach(p => p.classList.add('hidden'));
+      document.querySelectorAll('.menu-tab').forEach(t => {
+        t.classList.remove('bg-navy', 'text-honeydew');
+        t.classList.add('bg-transparent', 'text-navy');
+        t.setAttribute('aria-selected', 'false');
+      });
+      document.getElementById('panel-' + name).classList.remove('hidden');
+      const activeTab = document.getElementById('tab-' + name);
+      activeTab.classList.add('bg-navy', 'text-honeydew');
+      activeTab.classList.remove('bg-transparent', 'text-navy');
+      activeTab.setAttribute('aria-selected', 'true');
+    }
+    // Init first tab state
+    showTab('burgers');
+  </script>
+
+  <!-- ════════════════════════════════════════════════
+       WHY CHOOSE US
+  ════════════════════════════════════════════════ -->
+  <section id="why" class="bg-cerulean py-24 px-4 sm:px-6 lg:px-8 overflow-hidden relative">
+
+    <div class="absolute inset-0 opacity-10 pointer-events-none"
+         style="background-image: radial-gradient(circle, #F2FFE9 1px, transparent 1px); background-size: 40px 40px;">
+    </div>
+
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div class="text-center mb-16">
+        <p class="font-chakra text-xs text-blush tracking-[0.3em] uppercase mb-3">/// The Difference</p>
+        <h2 class="font-orbitron font-black text-4xl sm:text-5xl lg:text-6xl text-honeydew leading-tight">Why <span class="text-blush">SBB</span> Hits Different</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+
+        <!-- Feature 1 -->
+        <div class="group bg-navy rounded-3xl p-8 text-center hover:-translate-y-4 hover:bg-navy hover:border-blush border-4 border-transparent transition-all duration-300 cursor-default shadow-xl">
+          <div class="w-16 h-16 rounded-2xl bg-blush flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform duration-300 group-hover:rotate-12">
+            <span class="text-3xl" aria-hidden="true">🔥</span>
+          </div>
+          <h3 class="font-orbitron font-bold text-honeydew text-sm mb-3 uppercase tracking-wide">Live Fire Only</h3>
+          <p class="font-syne text-almond text-sm leading-relaxed opacity-80">Every patty hits a 500°F cast iron griddle. No convection, no compromise, no cold corners.</p>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="group bg-navy rounded-3xl p-8 text-center hover:-translate-y-4 border-4 border-transparent hover:border-cerulean transition-all duration-300 cursor-default shadow-xl">
+          <div class="w-16 h-16 rounded-2xl bg-cerulean flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform duration-300 group-hover:rotate-12">
+            <span class="text-3xl" aria-hidden="true">🌱</span>
+          </div>
+          <h3 class="font-orbitron font-bold text-honeydew text-sm mb-3 uppercase tracking-wide">Local Always</h3>
+          <p class="font-syne text-almond text-sm leading-relaxed opacity-80">Produce sourced within 60 miles. We know every farm by name. The menu shifts when the seasons do.</p>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="group bg-navy rounded-3xl p-8 text-center hover:-translate-y-4 border-4 border-transparent hover:border-blush transition-all duration-300 cursor-default shadow-xl">
+          <div class="w-16 h-16 rounded-2xl bg-honeydew flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform duration-300 group-hover:rotate-12">
+            <span class="text-3xl" aria-hidden="true">⚡</span>
+          </div>
+          <h3 class="font-orbitron font-bold text-honeydew text-sm mb-3 uppercase tracking-wide">8-Min Promise</h3>
+          <p class="font-syne text-almond text-sm leading-relaxed opacity-80">Order to tray in 8 minutes. Our kitchen runs on a precision system built with one obsession: speed without sacrifice.</p>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="group bg-blush rounded-3xl p-8 text-center hover:-translate-y-4 border-4 border-transparent hover:border-navy transition-all duration-300 cursor-default shadow-xl">
+          <div class="w-16 h-16 rounded-2xl bg-navy flex items-center justify-center mx-auto mb-5 group-hover:scale-110 transition-transform duration-300 group-hover:rotate-12">
+            <span class="text-3xl" aria-hidden="true">♻️</span>
+          </div>
+          <h3 class="font-orbitron font-bold text-navy text-sm mb-3 uppercase tracking-wide">Zero Waste Goal</h3>
+          <p class="font-syne text-navy text-sm leading-relaxed opacity-80">Compostable packaging, surplus ingredients donated nightly, and a kitchen composting loop since day one.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════
+       CUSTOMER REVIEWS
+  ════════════════════════════════════════════════ -->
+  <section id="reviews" class="bg-navy py-24 px-4 sm:px-6 lg:px-8 overflow-hidden relative">
+
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] rounded-full bg-blush opacity-5 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div class="text-center mb-16">
+        <p class="font-chakra text-xs text-blush tracking-[0.3em] uppercase mb-3">/// Real Talk</p>
+        <h2 class="font-orbitron font-black text-4xl sm:text-5xl lg:text-6xl text-honeydew leading-tight">What <span class="text-blush">The Streets</span><br/>Are Saying</h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Review 1 — large span -->
+        <article class="sm:col-span-2 lg:col-span-1 bg-blush rounded-3xl p-7 relative hover:-translate-y-2 transition-transform duration-300 shadow-2xl">
+          <div class="absolute -top-4 -right-4 bg-navy rounded-full w-12 h-12 flex items-center justify-center border-2 border-blush">
+            <span class="font-orbitron font-black text-blush text-lg">★</span>
+          </div>
+          <div class="flex gap-1 mb-4">
+            <span class="text-navy text-lg" aria-label="5 stars">★★★★★</span>
+          </div>
+          <blockquote class="font-syne text-navy text-base leading-relaxed mb-6 italic">"The Ghost Protocol should come with a legal waiver. I ordered it three times in the same week. No regrets, zero regrets."</blockquote>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-navy flex items-center justify-center font-orbitron font-black text-blush text-sm">K</div>
+            <div>
+              <p class="font-chakra font-bold text-navy text-sm">Kara Nakashima</p>
+              <p class="font-syne text-xs text-navy opacity-60">Food blogger · @karacraves</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Review 2 -->
+        <article class="bg-cerulean rounded-3xl p-7 relative hover:-translate-y-2 transition-transform duration-300 shadow-2xl">
+          <div class="absolute -top-4 -left-4 bg-blush rounded-2xl px-3 py-1 rotate-[-6deg]">
+            <span class="font-chakra font-bold text-navy text-xs">VERIFIED REGULAR</span>
+          </div>
+          <div class="flex gap-1 mb-4">
+            <span class="text-honeydew text-lg" aria-label="5 stars">★★★★★</span>
+          </div>
+          <blockquote class="font-syne text-honeydew text-base leading-relaxed mb-6 italic">"Came for lunch. Left three hours later with two shakes and zero regrets. The Wagyu One is life-changing, full stop."</blockquote>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-navy flex items-center justify-center font-orbitron font-black text-cerulean text-sm">D</div>
+            <div>
+              <p class="font-chakra font-bold text-honeydew text-sm">Dex Okonkwo</p>
+              <p class="font-syne text-xs text-honeydew opacity-60">Architect · Eastside local</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Review 3 -->
+        <article class="bg-almond rounded-3xl p-7 relative hover:-translate-y-2 transition-transform duration-300 shadow-2xl">
+          <div class="absolute -top-3 right-6 bg-navy rounded-full px-4 py-1">
+            <span class="font-orbitron font-black text-blush text-xs tracking-wider">TOP REVIEW</span>
+          </div>
+          <div class="flex gap-1 mb-4">
+            <span class="text-cerulean text-lg" aria-label="5 stars">★★★★★</span>
+          </div>
+          <blockquote class="font-syne text-navy text-base leading-relaxed mb-6 italic">"Green Machine made me forget I was eating plant-based. My meat-loving partner didn't notice until I told them. That's the SBB magic."</blockquote>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-cerulean flex items-center justify-center font-orbitron font-black text-white text-sm">P</div>
+            <div>
+              <p class="font-chakra font-bold text-navy text-sm">Priya Vasquez</p>
+              <p class="font-syne text-xs text-navy opacity-60">Nutritionist · 4-year regular</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Review 4 -->
+        <article class="bg-honeydew rounded-3xl p-7 relative hover:-translate-y-2 transition-transform duration-300 shadow-2xl">
+          <div class="flex gap-1 mb-4">
+            <span class="text-blush text-lg" aria-label="5 stars">★★★★★</span>
+          </div>
+          <blockquote class="font-syne text-navy text-base leading-relaxed mb-6 italic">"Fastest kitchen in the city. 8-minute promise is 100% real. I've timed it four times because I couldn't believe it."</blockquote>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-blush flex items-center justify-center font-orbitron font-black text-navy text-sm">J</div>
+            <div>
+              <p class="font-chakra font-bold text-navy text-sm">James Fry</p>
+              <p class="font-syne text-xs text-navy opacity-60">Software engineer · Obsessive timer</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Review 5 -->
+        <article class="bg-navy rounded-3xl p-7 border-4 border-blush relative hover:-translate-y-2 transition-transform duration-300 shadow-2xl">
+          <div class="flex gap-1 mb-4">
+            <span class="text-blush text-lg" aria-label="5 stars">★★★★★</span>
+          </div>
+          <blockquote class="font-syne text-honeydew text-base leading-relaxed mb-6 italic">"Took my kids here thinking it was just a burger place. Left with lifelong brand loyalty. The loaded tots alone deserve an award."</blockquote>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-blush flex items-center justify-center font-orbitron font-black text-navy text-sm">S</div>
+            <div>
+              <p class="font-chakra font-bold text-honeydew text-sm">Sofia Martinez</p>
+              <p class="font-syne text-xs text-almond opacity-60">Parent · Proud SBB convert</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- Review 6 — wide -->
+        <article class="bg-blush rounded-3xl p-7 relative hover:-translate-y-2 transition-transform duration-300 shadow-2xl">
+          <div class="absolute -bottom-3 left-6 bg-navy rounded-full px-4 py-1">
+            <span class="font-chakra font-bold text-blush text-xs">20K+ reviews on Google</span>
+          </div>
+          <div class="flex gap-1 mb-4">
+            <span class="text-navy text-lg" aria-label="5 stars">★★★★★</span>
+          </div>
+          <blockquote class="font-syne text-navy text-base leading-relaxed mb-6 italic">"Mia's Original hits different when you know the whole backstory. Ask the staff to tell it — it makes the burger taste even better."</blockquote>
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-navy flex items-center justify-center font-orbitron font-black text-blush text-sm">A</div>
+            <div>
+              <p class="font-chakra font-bold text-navy text-sm">Alex Chen</p>
+              <p class="font-syne text-xs text-navy opacity-60">Food critic · The Daily Bite</p>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════
+       CONTACT SECTION
+  ════════════════════════════════════════════════ -->
+  <section id="contact" class="bg-almond py-24 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+
+    <div class="absolute bottom-0 right-0 w-80 h-80 rounded-full bg-blush opacity-20 blur-3xl pointer-events-none"></div>
+    <div class="absolute top-0 left-0 w-64 h-64 rounded-full bg-cerulean opacity-10 blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-6xl mx-auto relative z-10">
+      <div class="text-center mb-16">
+        <p class="font-chakra text-xs text-cerulean tracking-[0.3em] uppercase mb-3">/// Find Us</p>
+        <h2 class="font-orbitron font-black text-4xl sm:text-5xl lg:text-6xl text-navy leading-tight">Come <span class="text-blush">Find</span><br/>The Street</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        <!-- Address -->
+        <div class="bg-navy rounded-3xl p-8 hover:-translate-y-2 transition-transform duration-300 shadow-xl group">
+          <div class="w-14 h-14 bg-blush rounded-2xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+            <span class="text-2xl" aria-hidden="true">📍</span>
+          </div>
+          <h3 class="font-orbitron font-bold text-blush text-sm uppercase tracking-widest mb-3">Location</h3>
+          <p class="font-syne text-honeydew text-base leading-relaxed">
+            44 Eastside Strip<br/>
+            Ground Floor, Block C<br/>
+            New Metro District<br/>
+            <span class="text-almond opacity-70">Open daily</span>
+          </p>
+        </div>
+
+        <!-- Phone + Hours -->
+        <div class="bg-cerulean rounded-3xl p-8 hover:-translate-y-2 transition-transform duration-300 shadow-xl group">
+          <div class="w-14 h-14 bg-honeydew rounded-2xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+            <span class="text-2xl" aria-hidden="true">📞</span>
+          </div>
+          <h3 class="font-orbitron font-bold text-navy text-sm uppercase tracking-widest mb-3">Phone & Hours</h3>
+          <p class="font-syne text-honeydew text-base mb-4">
+            <a href="tel:+15550199" class="hover:text-blush transition-colors duration-300">+1 (555) 019-9900</a>
+          </p>
+          <div class="space-y-1 font-syne text-sm text-honeydew">
+            <div class="flex justify-between"><span>Mon – Thu</span><span class="font-bold">11am – 10pm</span></div>
+            <div class="flex justify-between"><span>Fri – Sat</span><span class="font-bold">11am – 12am</span></div>
+            <div class="flex justify-between"><span>Sunday</span><span class="font-bold">12pm – 9pm</span></div>
+          </div>
+        </div>
+
+        <!-- Socials -->
+        <div class="bg-blush rounded-3xl p-8 hover:-translate-y-2 transition-transform duration-300 shadow-xl group">
+          <div class="w-14 h-14 bg-navy rounded-2xl flex items-center justify-center mb-5 group-hover:scale-110 transition-transform duration-300">
+            <span class="text-2xl" aria-hidden="true">📲</span>
+          </div>
+          <h3 class="font-orbitron font-bold text-navy text-sm uppercase tracking-widest mb-3">Follow The Noise</h3>
+          <p class="font-syne text-navy text-sm mb-5 opacity-70">Tag us, we'll repost. We're not shy.</p>
+          <div class="flex flex-col gap-3">
+            <a href="#" class="flex items-center gap-3 bg-navy text-blush font-chakra font-bold text-xs px-5 py-3 rounded-full hover:bg-honeydew hover:text-navy transition-all duration-300 hover:scale-105 uppercase tracking-widest">
+              <span>🤳</span> Instagram @streetburgerbar
+            </a>
+            <a href="#" class="flex items-center gap-3 bg-navy text-blush font-chakra font-bold text-xs px-5 py-3 rounded-full hover:bg-honeydew hover:text-navy transition-all duration-300 hover:scale-105 uppercase tracking-widest">
+              <span>🎵</span> TikTok @streetburgerbar
+            </a>
+            <a href="#" class="flex items-center gap-3 bg-navy text-blush font-chakra font-bold text-xs px-5 py-3 rounded-full hover:bg-honeydew hover:text-navy transition-all duration-300 hover:scale-105 uppercase tracking-widest">
+              <span>🐦</span> Twitter/X @sbbofficial
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════════ -->
+  <footer class="bg-black text-almond py-16 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-6xl mx-auto">
+
+      <!-- Top: logo + nav -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+
+        <!-- Brand -->
+        <div class="lg:col-span-2">
+          <div class="flex items-center gap-3 mb-4">
+            <span class="font-orbitron font-black text-3xl text-blush tracking-widest">SBB</span>
+            <span class="font-chakra text-xs text-almond tracking-[0.2em] uppercase leading-snug">Street<br/>Burger Bar</span>
+          </div>
+          <p class="font-syne text-sm text-almond opacity-60 max-w-xs leading-relaxed">Born on the street. Built on obsession. Fueled by the belief that a great burger can change your whole day.</p>
+          <div class="flex gap-4 mt-6">
+            <a href="#" aria-label="Instagram" class="w-10 h-10 rounded-full bg-navy border border-blush border-opacity-30 flex items-center justify-center hover:bg-blush hover:border-blush transition-all duration-300 hover:scale-110">
+              <span class="text-base" aria-hidden="true">🤳</span>
+            </a>
+            <a href="#" aria-label="TikTok" class="w-10 h-10 rounded-full bg-navy border border-blush border-opacity-30 flex items-center justify-center hover:bg-blush hover:border-blush transition-all duration-300 hover:scale-110">
+              <span class="text-base" aria-hidden="true">🎵</span>
+            </a>
+            <a href="#" aria-label="Twitter" class="w-10 h-10 rounded-full bg-navy border border-blush border-opacity-30 flex items-center justify-center hover:bg-blush hover:border-blush transition-all duration-300 hover:scale-110">
+              <span class="text-base" aria-hidden="true">🐦</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Nav links -->
+        <div>
+          <h4 class="font-orbitron font-bold text-xs text-blush uppercase tracking-widest mb-5">Navigate</h4>
+          <ul class="space-y-3">
+            <li><a href="#hero"     class="font-syne text-sm text-almond opacity-70 hover:opacity-100 hover:text-blush transition-all duration-300">Home</a></li>
+            <li><a href="#about"    class="font-syne text-sm text-almond opacity-70 hover:opacity-100 hover:text-blush transition-all duration-300">About</a></li>
+            <li><a href="#featured" class="font-syne text-sm text-almond opacity-70 hover:opacity-100 hover:text-blush transition-all duration-300">Signature Burgers</a></li>
+            <li><a href="#menu"     class="font-syne text-sm text-almond opacity-70 hover:opacity-100 hover:text-blush transition-all duration-300">Full Menu</a></li>
+            <li><a href="#why"      class="font-syne text-sm text-almond opacity-70 hover:opacity-100 hover:text-blush transition-all duration-300">Why Us</a></li>
+            <li><a href="#reviews"  class="font-syne text-sm text-almond opacity-70 hover:opacity-100 hover:text-blush transition-all duration-300">Reviews</a></li>
+            <li><a href="#contact"  class="font-syne text-sm text-almond opacity-70 hover:opacity-100 hover:text-blush transition-all duration-300">Contact</a></li>
+          </ul>
+        </div>
+
+        <!-- Info -->
+        <div>
+          <h4 class="font-orbitron font-bold text-xs text-blush uppercase tracking-widest mb-5">Info</h4>
+          <ul class="space-y-3">
+            <li><a href="#" class="font-syne text-sm text-almond opacity-70 hover:opacity-100 hover:text-blush transition-all duration-300">Allergen Info</a></li>
+            <li><a href="#" class="font-syne text-sm text-almond opacity-70 hover:opacity-100 hover:text-blush transition-all duration-300">Catering</a></li>
+            <li><a href="#" class="font-syne text-sm text-almond opacity-70 hover:opacity-100 hover:text-blush transition-all duration-300">Press Kit</a></li>
+            <li><a href="#" class="font-syne text-sm text-almond opacity-70 hover:opacity-100 hover:text-blush transition-all duration-300">Careers</a></li>
+            <li><a href="#" class="font-syne text-sm text-almond opacity-70 hover:opacity-100 hover:text-blush transition-all duration-300">Privacy Policy</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Divider -->
+      <div class="border-t border-almond border-opacity-10 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <p class="font-chakra text-xs text-almond opacity-40 tracking-wide">© 2026 Street Burger Bar. All rights reserved. Eat Bold.</p>
+        <a href="https://angel2k.vercel.app" target="_blank" rel="noopener noreferrer"
+           class="font-orbitron font-bold text-xs text-blush hover:text-honeydew transition-colors duration-300 uppercase tracking-widest border border-blush border-opacity-30 rounded-full px-5 py-2 hover:border-honeydew hover:scale-105 transition-all">
+          Portfolio →
+        </a>
+      </div>
+
+    </div>
+  </footer>
+
+</body>
+</html>
